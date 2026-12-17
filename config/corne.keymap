@@ -5,8 +5,17 @@
 #define BASE 0
 #define LWR  1
 #define RSE  2
+#define SYS  3
 
 / {
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+        tri_layer {
+            if-layers = <LWR RSE>;
+            then-layer = <SYS>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
@@ -47,9 +56,18 @@
 //                                         |             |       |       |    |             |             |         |
             bindings = <
     &kp F1      &kp F2        &kp F3        &kp F4        &kp F5  &kp F6       &kp F7        &kp F8        &kp F9    &kp F10  &kp F11  &kp F12
-    &bt BT_CLR  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &none   &none        &kp C_VOL_DN  &kp C_VOL_UP  &none     &none    &none    &trans
-    &trans      &none         &none         &none         &none   &none        &kp C_PREV    &kp C_NEXT    &kp C_PP  &none    &none    &trans
+    &bt BT_CLR  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &none   &none        &kp C_VOL_DN  &kp C_VOL_UP  &kp C_PP  &none    &none    &trans
+    &trans      &none         &none         &none         &none   &none        &kp C_PREV    &kp C_NEXT    &none     &none    &none    &trans
                                             &trans        &trans  &trans       &trans  &trans  &trans
+            >;
+        };
+
+        sys_layer {
+            bindings = <
+    &bootloader &none &none &none &none &none       &none &none &none &none &none &bootloader 
+    &none       &none &none &none &none &none       &none &none &none &none &none &none 
+    &none       &none &none &none &none &none       &none &none &none &none &none &none 
+                            &none &none &none       &none &none &none
             >;
         };
     };
